@@ -48,6 +48,6 @@ public class Receta {
     private Categoria categoria;
     
     @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;
+    @JoinColumn(name = "user")
+    private User user;
 }

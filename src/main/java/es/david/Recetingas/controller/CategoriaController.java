@@ -12,7 +12,7 @@ import es.david.Recetingas.model.Categoria;
 import es.david.Recetingas.service.CategoriaService;
 
 @RestController
-@RequestMapping("api")
+@RequestMapping("api/categorias")
 public class CategoriaController {
 	
 	private CategoriaService categoriaService;
@@ -21,12 +21,12 @@ public class CategoriaController {
 		this.categoriaService = categoriaService;
 	}
 	
-	@GetMapping("/categorias")
+	@GetMapping()
 	public List<Categoria> verCategorias(){
 		return categoriaService.listarCategorias();
 	}
 	
-	@PostMapping("/categorias/crear")
+	@PostMapping("/crear")
 	public Categoria crearCategoria(@RequestBody Categoria categoria) {
 		return categoriaService.crearCategoria(categoria);
 	}

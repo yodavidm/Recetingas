@@ -12,7 +12,7 @@ import es.david.Recetingas.model.Ingrediente;
 import es.david.Recetingas.service.IngredienteService;
 
 @RestController
-@RequestMapping("api")
+@RequestMapping("api/ingredientes")
 public class IngredienteController {
 	
 	private IngredienteService ingredienteService;
@@ -21,12 +21,12 @@ public class IngredienteController {
 		  this.ingredienteService = ingredienteService;
 	}
 	
-	@GetMapping("/ingredientes")
+	@GetMapping()
 	public List<Ingrediente> listarIngredientes(){
 		return ingredienteService.listarIngredientes();
 	}
 	
-	@GetMapping("/ingredientes/{nombre}")
+	@GetMapping("{nombre}")
 	public Optional<Ingrediente> getIngredientePorNombre(@PathVariable String nombre){
 		return ingredienteService.buscarPorNombre(nombre);
 	}

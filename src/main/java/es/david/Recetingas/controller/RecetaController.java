@@ -17,7 +17,7 @@ import es.david.Recetingas.model.Receta;
 import es.david.Recetingas.service.RecetaService;
 
 @RestController
-@RequestMapping("api")
+@RequestMapping("api/recetas")
 public class RecetaController {
 
 	private RecetaService recetaService;
@@ -26,13 +26,13 @@ public class RecetaController {
 		this.recetaService = recetaService;
 	}
 
-	@GetMapping("/recetas")
+	@GetMapping()
 	public ResponseEntity<List<Receta>> getRecetas() {
 	    List<Receta> recetas = recetaService.listarRecetas();
 	    return ResponseEntity.ok(recetas); // 200 OK con la lista (vacía o no)
 	}
 
-	@PostMapping("/recetas/crear")
+	@PostMapping("/crear")
 	public ResponseEntity<Receta> crearReceta(@RequestBody Receta receta) {
 	    Receta creada = recetaService.crearReceta(receta);
 	    return ResponseEntity
